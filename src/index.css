@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+/* React Flow High Density Cyber Dark Customizations */
+.react-flow__node {
+  border-radius: 0.5rem;
+  padding: 0;
+}
+
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+}
+
+.react-flow__edge-path {
+  stroke-dasharray: 6;
+  animation: dashdraw 1.5s linear infinite;
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

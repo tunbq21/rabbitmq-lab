@@ -1,0 +1,6 @@
+{
+  "name": "RabbitMQ Visual Simulator",
+  "description": "Interactive real-time visual simulation lab and topology playground for RabbitMQ messaging patterns, routing, queues, dead lettering, and consumer semantics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
