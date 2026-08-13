@@ -1,6 +1,7 @@
 import React from 'react';
 import { useRabbitStore } from '../store/useRabbitStore';
 import { TUTORIAL_STEPS } from '../utils/presets';
+import { useLang } from '../lib/i18n';
 import confetti from 'canvas-confetti';
 import { BookOpen, CheckCircle, ArrowRight, ArrowLeft, X, Sparkles, Play } from 'lucide-react';
 
@@ -10,6 +11,7 @@ export const TutorialModal: React.FC = () => {
   const tutorialStepIndex = useRabbitStore((s) => s.tutorialStepIndex);
   const setTutorialStep = useRabbitStore((s) => s.setTutorialStep);
   const loadPreset = useRabbitStore((s) => s.loadPreset);
+  const { t } = useLang();
 
   if (!tutorialActive) return null;
 
@@ -63,7 +65,7 @@ export const TutorialModal: React.FC = () => {
           </div>
           <div>
             <p className="text-[10px] uppercase font-mono tracking-wider text-purple-400 font-bold">
-              RabbitLab Guided Tutorial ({tutorialStepIndex + 1} of {TUTORIAL_STEPS.length})
+              {t('tutorial.header')} ({tutorialStepIndex + 1} of {TUTORIAL_STEPS.length})
             </p>
             <h2 className="text-base font-bold text-white">{currentStep.title}</h2>
           </div>
@@ -73,7 +75,7 @@ export const TutorialModal: React.FC = () => {
         <div className="p-3 bg-purple-950/30 border border-purple-500/30 rounded-lg">
           <p className="text-[11px] font-bold text-purple-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-            Concept: {currentStep.concept}
+            {t('tutorial.concept')}: {currentStep.concept}
           </p>
           <p className="text-xs text-slate-300 leading-relaxed">{currentStep.description}</p>
         </div>
@@ -82,10 +84,10 @@ export const TutorialModal: React.FC = () => {
         <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg space-y-2">
           <p className="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
             <CheckCircle className="w-3.5 h-3.5" />
-            Try it in the Simulator:
+            {t('tutorial.tryIt')}
           </p>
           <p className="text-xs text-slate-200">{currentStep.instructions}</p>
-          <p className="text-[10px] text-slate-400 italic">Goal: {currentStep.expectedGoal}</p>
+          <p className="text-[10px] text-slate-400 italic">{t('tutorial.goal')}: {currentStep.expectedGoal}</p>
         </div>
 
         {/* Topology Auto-Loader Button */}
@@ -94,7 +96,7 @@ export const TutorialModal: React.FC = () => {
           className="w-full bg-slate-800 hover:bg-slate-700 border border-purple-500/40 text-purple-200 py-2 rounded text-xs font-bold flex items-center justify-center gap-2 transition-all"
         >
           <Play className="w-3.5 h-3.5 text-purple-400" />
-          Load Interactive Topology for Step {currentStep.id}
+          {t('tutorial.loadTopology')} {currentStep.id}
         </button>
 
         {/* Progress Dots & Nav Buttons */}
@@ -120,13 +122,13 @@ export const TutorialModal: React.FC = () => {
               className="px-3 py-1.5 rounded text-xs font-bold border border-slate-700 bg-slate-900 text-slate-300 disabled:opacity-40 flex items-center gap-1"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              Prev
+              {t('tutorial.prev')}
             </button>
             <button
               onClick={handleNext}
               className="px-4 py-1.5 rounded text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white flex items-center gap-1 shadow-[0_0_12px_rgba(168,85,247,0.4)]"
             >
-              <span>{isLast ? 'Complete' : 'Next Step'}</span>
+              <span>{isLast ? t('tutorial.complete') : t('tutorial.next')}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

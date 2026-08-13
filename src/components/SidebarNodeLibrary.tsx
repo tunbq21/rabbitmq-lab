@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useRabbitStore } from '../store/useRabbitStore';
-import { Radio, Layers, Inbox, Cpu, Plus, Server, Lightbulb, Link2 } from 'lucide-react';
+import { Radio, Layers, Inbox, Cpu, Plus, Server, Lightbulb } from 'lucide-react';
+import { useLang } from '../lib/i18n';
 
 export const SidebarNodeLibrary: React.FC = () => {
   const addNode = useRabbitStore((s) => s.addNode);
@@ -11,6 +12,7 @@ export const SidebarNodeLibrary: React.FC = () => {
 
   const [newVHostName, setNewVHostName] = useState('');
   const [showAddVHost, setShowAddVHost] = useState(false);
+  const { t } = useLang();
 
   const handleCreateVHost = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +28,7 @@ export const SidebarNodeLibrary: React.FC = () => {
       {/* Node Library Section */}
       <div>
         <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">
-          Architecture Palette
+          {t('sidebar.palette')}
         </h3>
         <div className="space-y-2">
           <button
@@ -88,7 +90,7 @@ export const SidebarNodeLibrary: React.FC = () => {
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1">
             <Server className="w-3 h-3 text-slate-500" />
-            Virtual Hosts
+            {t('sidebar.vhosts')}
           </h3>
           <button
             onClick={() => setShowAddVHost(!showAddVHost)}
@@ -112,7 +114,7 @@ export const SidebarNodeLibrary: React.FC = () => {
               type="submit"
               className="w-full bg-orange-600 hover:bg-orange-500 text-white text-[10px] font-bold py-1 rounded"
             >
-              Add vHost
+              {t('sidebar.addVHost')}
             </button>
           </form>
         )}
@@ -142,10 +144,10 @@ export const SidebarNodeLibrary: React.FC = () => {
       <div className="p-3 bg-indigo-950/30 border border-indigo-500/30 rounded-lg">
         <div className="flex items-center gap-1.5 mb-1 text-indigo-400">
           <Lightbulb className="w-3.5 h-3.5" />
-          <p className="text-[10px] font-bold uppercase tracking-wider">Pro Tip</p>
+          <p className="text-[10px] font-bold uppercase tracking-wider">{t('sidebar.proTip')}</p>
         </div>
         <p className="text-[10px] leading-relaxed text-indigo-200/70 italic">
-          Connect Exchange to Queue by dragging edge handles. Topic patterns like <code className="text-yellow-300 font-mono">order.*</code> match 1 word, while <code className="text-yellow-300 font-mono">order.#</code> matches any depth.
+          {t('sidebar.proTipText')}
         </p>
       </div>
     </aside>

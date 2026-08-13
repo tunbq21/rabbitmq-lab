@@ -3,6 +3,7 @@ import { useRabbitStore } from '../store/useRabbitStore';
 import { TOPOLOGY_PRESETS } from '../utils/presets';
 import { Play, Pause, RotateCcw, BookOpen, Wifi, WifiOff, Gauge, FileText } from 'lucide-react';
 import { GuideModal } from './GuideModal';
+import { useLang } from '../lib/i18n';
 
 export const Header: React.FC = () => {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
@@ -17,6 +18,9 @@ export const Header: React.FC = () => {
   const loadPreset = useRabbitStore((s) => s.loadPreset);
   const tutorialActive = useRabbitStore((s) => s.tutorialActive);
   const setTutorialActive = useRabbitStore((s) => s.setTutorialActive);
+
+  // Hook ngôn ngữ
+  const { lang, setLang, t } = useLang();
 
   return (
     <>
@@ -39,32 +43,58 @@ export const Header: React.FC = () => {
         {/* Real-time Ticker Metrics */}
         <div className="hidden lg:flex items-center gap-6 border-x border-slate-800 px-6">
           <div className="text-center">
-            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Publish Rate</p>
+            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{t('header.publishRate')}</p>
             <p className="text-xs font-mono font-bold text-purple-400">{metrics.publishRate * Math.round(simSpeed)} msg/s</p>
           </div>
           <div className="text-center">
-            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Consume Rate</p>
+            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{t('header.consumeRate')}</p>
             <p className="text-xs font-mono font-bold text-sky-400">{metrics.consumeRate * Math.round(simSpeed)} msg/s</p>
           </div>
           <div className="text-center">
-            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Total Ready</p>
+            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{t('header.totalReady')}</p>
             <p className="text-xs font-mono font-bold text-orange-400">{metrics.totalReady}</p>
           </div>
           <div className="text-center">
-            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Unacked</p>
+            <p className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">{t('header.unacked')}</p>
             <p className="text-xs font-mono font-bold text-yellow-400">{metrics.totalUnacked}</p>
           </div>
         </div>
 
         {/* Control Actions */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Language Toggle: pill [EN | VI] */}
+          <div className="flex items-center bg-slate-900 border border-slate-700 rounded-full p-0.5 text-[10px] font-mono font-bold shrink-0">
+            <button
+              id="lang-toggle-en"
+              onClick={() => setLang('en')}
+              className={`px-2.5 py-0.5 rounded-full transition-all duration-200 ${
+                lang === 'en'
+                  ? 'bg-orange-500 text-white shadow-[0_0_8px_rgba(249,115,22,0.5)]'
+                  : 'text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              id="lang-toggle-vi"
+              onClick={() => setLang('vi')}
+              className={`px-2.5 py-0.5 rounded-full transition-all duration-200 ${
+                lang === 'vi'
+                  ? 'bg-orange-500 text-white shadow-[0_0_8px_rgba(249,115,22,0.5)]'
+                  : 'text-slate-500 hover:text-slate-300'
+              }`}
+            >
+              VI
+            </button>
+          </div>
+
           {/* Documentation Guide Button */}
           <button
             onClick={() => setIsGuideOpen(true)}
             className="px-2.5 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 bg-orange-950/60 hover:bg-orange-900/80 text-orange-300 border border-orange-500/40 transition-all shadow-[0_0_10px_rgba(249,115,22,0.15)]"
           >
             <FileText className="w-3.5 h-3.5 text-orange-400" />
-            <span className="hidden sm:inline">Hướng dẫn (.md)</span>
+            <span className="hidden sm:inline">{t('header.guide')}</span>
           </button>
 
           {/* Preset Selector */}
@@ -72,7 +102,7 @@ export const Header: React.FC = () => {
             onChange={(e) => loadPreset(e.target.value)}
             className="bg-slate-900 border border-slate-700 text-slate-300 text-xs rounded px-2.5 py-1.5 font-mono focus:outline-none focus:border-orange-500"
           >
-            <option value="">Load Preset Topology...</option>
+            <option value="">{t('header.loadPreset')}</option>
             {TOPOLOGY_PRESETS.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -99,7 +129,7 @@ export const Header: React.FC = () => {
           {/* Network Interruption Toggle */}
           <button
             onClick={() => setNetworkInterrupted(!networkInterrupted)}
-            title={networkInterrupted ? 'Restore Network' : 'Simulate Network Interruption'}
+            title={networkInterrupted ? t('header.netDownTitle') : t('header.netOkTitle')}
             className={`px-2.5 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 border transition-all ${
               networkInterrupted
                 ? 'bg-rose-950/80 border-rose-500 text-rose-200 animate-pulse'
@@ -107,7 +137,7 @@ export const Header: React.FC = () => {
             }`}
           >
             {networkInterrupted ? <WifiOff className="w-3.5 h-3.5 text-rose-400" /> : <Wifi className="w-3.5 h-3.5 text-emerald-400" />}
-            <span className="hidden sm:inline">{networkInterrupted ? 'NET DOWN' : 'NET OK'}</span>
+            <span className="hidden sm:inline">{networkInterrupted ? t('header.netDown') : t('header.netOk')}</span>
           </button>
 
           {/* Play / Pause Toggle */}
@@ -120,7 +150,7 @@ export const Header: React.FC = () => {
             }`}
           >
             {isRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            <span>{isRunning ? 'RUNNING' : 'PAUSED'}</span>
+            <span>{isRunning ? t('header.running') : t('header.paused')}</span>
           </button>
 
           {/* Guided Tutorial */}
@@ -133,7 +163,7 @@ export const Header: React.FC = () => {
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">Tutorial Mode</span>
+            <span className="hidden md:inline">{t('header.tutorial')}</span>
           </button>
 
           {/* Reset */}
@@ -152,4 +182,3 @@ export const Header: React.FC = () => {
     </>
   );
 };
-
